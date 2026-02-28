@@ -1,0 +1,71 @@
+{
+  "name": "faaah-terminal-alerts",
+  "displayName": "FAHHH Terminal Alerts",
+  "publisher": "HarshJagtap",
+  "description": "Plays the iconic FAAAAH sound when terminal commands fail — with smart controls and real developer usefulness.",
+  "version": "0.0.1",
+  "engines": {
+  "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+      "commands": [
+    {
+      "command": "faaah.testSound",
+      "title": "FAAAH: Test Sound"
+    }
+  ],
+
+    "configuration" : {
+      "title":"FAHHH TERMINAL ALERTS",
+      "properties":{
+        "fahhh.enabled":{
+          "type":"boolean",
+          "default":true,
+          "description": "Enable FAHHH sound on terminal failure"
+        },
+        "fahhh.cooldown":{
+          "type": "number",
+          "default": 3,
+          "description": "Cooldown between sound (seconds)"
+        }
+      }
+    } 
+    
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.13",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.2",
+    "eslint": "^9.39.2",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "play-sound": "^1.1.6"
+  }
+}
