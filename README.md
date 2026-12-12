@@ -1,5 +1,7 @@
 # 🚨 FAAAAH Terminal Alerts
 
+600+ installs on the VS Code Marketplace · ⭐ 5.0 rating
+
 Make terminal failures impossible to ignore.
 
 **FAAAH Terminal Alerts** plays a dramatic alert sound whenever a terminal command fails in VS Code — turning silent errors into instant feedback.
