@@ -1,6 +1,6 @@
 # 🚨 FAAAAH Terminal Alerts
 
-600+ installs on the VS Code Marketplace · ⭐ 5.0 rating
+## 600+ Users  · ⭐ 5.0 rating
 
 Make terminal failures impossible to ignore.
 
